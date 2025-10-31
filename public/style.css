@@ -50943,6 +50943,18 @@ video {
   content: none;
 }
 
+/* apply a natural box layout model to all elements, but allowing components to change */
+
+html {
+  box-sizing: border-box;
+}
+
+*,
+*:before,
+*:after {
+  box-sizing: inherit;
+}
+
 :root {
   --background: 240 20% 97%;
   /* light beige paper */
