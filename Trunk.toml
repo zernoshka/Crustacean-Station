@@ -2,6 +2,9 @@
 watch = ["src/"]
 ignore = ["public/"]
 
+[wasm]
+split = true
+
 [[hooks]]
 stage = "pre_build"
 command = "npx"

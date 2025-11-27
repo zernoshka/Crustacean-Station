@@ -1,5 +1,5 @@
 use crate::components::{copy_button::CopyButton, form::textarea_attrs, toolbar::Toolbar};
-use leptos::prelude::*;
+use leptos::{prelude::*, reactive::spawn_local};
 use leptos_shadcn_button::Button;
 use leptos_shadcn_checkbox::Checkbox;
 use leptos_shadcn_combobox::{Combobox, ComboboxOption};
@@ -28,6 +28,7 @@ impl Kind {
     }
 }
 
+#[lazy]
 fn generate(n: u32, kind: Kind) -> Result<Vec<String>, String> {
     let cl = match kind {
         Kind::V4 => || Uuid::new_v4(),
@@ -51,16 +52,18 @@ pub fn UUIDGeneratorEncoder() -> impl IntoView {
         let number = number.clone();
         let lowercase = lowercase.clone();
         move || {
-            let n = number.get();
-            let k = kind.get();
-            let l = lowercase.get();
-            match (generate(n, k), l) {
-                // By default it outputs lower case
-                (Ok(uuids), true) => set_result.set(Ok(uuids.join("\n"))),
-                // To uppercase
-                (Ok(uuids), false) => set_result.set(Ok(uuids.join("\n").to_uppercase())),
-                (Err(err), _) => set_result.set(Err(err)),
-            }
+            spawn_local(async move {
+                let n = number.get();
+                let k = kind.get();
+                let l = lowercase.get();
+                match (generate(n, k).await, l) {
+                    // By default it outputs lower case
+                    (Ok(uuids), true) => set_result.set(Ok(uuids.join("\n"))),
+                    // To uppercase
+                    (Ok(uuids), false) => set_result.set(Ok(uuids.join("\n").to_uppercase())),
+                    (Err(err), _) => set_result.set(Err(err)),
+                }
+            });
         }
     };
 
