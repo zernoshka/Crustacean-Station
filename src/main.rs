@@ -1,4 +1,4 @@
-use cs_app::app::*;
+use app::App;
 use leptos::prelude::*;
 
 fn main() {
