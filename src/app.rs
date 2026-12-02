@@ -43,7 +43,7 @@ pub fn App() -> impl IntoView {
         <Layout sidebar=ListView>
             <Title formatter/>
             <Meta charset="utf-8"/>
-            <Meta name="author" content="Luke M"/>
+            <Meta name="author" content="zernoshka"/>
             <Meta name="description" content="Developer tools on the web built in Rust"/>
 
             <Router base=base_route()>
